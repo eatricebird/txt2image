@@ -5,13 +5,15 @@
 key_file = "api_key.txt"
 
 # 输入文件：包含多条提示词的 TOML 文件
-prompts_file = "prompts.toml"
+# 当前指向 example/ 下的示例；写自己的提示词时改为你的文件路径
+# （example/README.md 有说明；完整示例见 example/prompts.toml）
+prompts_file = "example/prompts.toml"
 
 # 默认输出目录（prompts.toml 里的相对 output 路径基于它解析）
 output_dir = "output"
 
 # 模型：glm-image | cogview-4-250304 | cogview-4 | cogview-3-flash
-model = "cogview-3-flash"
+model = "cogview-4"
 
 # 默认输出分辨率（宽x高）。glm-image 要求宽高均为 32 的整数倍，像素总数 ≤ 2^22
 # 推荐值：1280x1280 / 1568x1056 / 1056x1568 / 1472x1088 / 1088x1472 / 1728x960 / 960x1728

@@ -14,8 +14,8 @@
 txt2image/
 ├── txt2image.py      主程序
 ├── config.toml       全局配置（密钥文件、输出目录、默认分辨率……）
-├── prompts.toml      输入文件：提示词列表
-├── prompts/          提示词文本文件目录（prompt_file 用）
+├── example/          示例：prompts.toml + 提示词文本（说明见 example/README.md）
+├── design/           设计产物：生成本项目所用的原始提示词（prompt.md）
 ├── api_key.txt       密钥文件（已加入 .gitignore，绝不提交）
 ├── output/           默认输出目录（运行时自动创建）
 └── tests/            单元测试
@@ -27,7 +27,7 @@ txt2image/
 # 1. 安装依赖
 pip install -r requirements.txt
 
-# 2. 把真实密钥填入 api_key.txt（https://bigmodel.cn/usercenter/proj-mgmt/apikeys 获取）
+# 2. 到 https://bigmodel.cn/apikey/platform 免费申请调用智谱大模型的API Key，填入 api_key.txt
 
 # 3. 演练：只校验配置、打印计划，不调用接口、不花钱
 python txt2image.py --dry-run
@@ -38,7 +38,7 @@ python txt2image.py
 
 ## prompts.toml 写法
 
-每条 `[[image]]` 生成一张图片：
+完整示例见 `example/prompts.toml`（另附 `example/README.md` 使用说明）。每条 `[[image]]` 生成一张图片：
 
 ```toml
 [[image]]
@@ -114,7 +114,7 @@ python txt2image.py --only cat     # 新图存到 cat2.jpg，旧的 cat.png 不�
 
 | 提示 | 原因与处理 |
 |---|---|
-| 鉴权失败（HTTP 401 / 1000 等） | api_key.txt 里的密钥错误、不完整或过期 |
+| 鉴权失败（HTTP 401 / 1000 等） | api_key.txt 里的密钥错误、不完整或过期（申请地址：https://bigmodel.cn/apikey/platform） |
 | 提示词超长（1261） | glm-image 最长 1000 字符 |
 | 内容安全审核（1301） | 调整提示词措辞 |
 | 限流/模型繁忙（1302/1305） | SDK 已自动重试仍失败：稍后再试或降低 `--workers` |
