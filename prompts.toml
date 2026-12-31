@@ -1,0 +1,30 @@
+# txt2image 输入文件：每条 [[image]] 生成一张图片
+#
+# 必填：prompt（或 prompt_file，二选一）、output
+# 可选：name（日志与 --only 筛选用的短标签，须唯一）、size（覆盖 config.toml 默认分辨率）
+#
+# output 相对路径基于 config.toml 的 output_dir；子目录自动创建；无扩展名自动补 .png
+# 多行长提示词用三引号 '''...''' 或 """..."""，无需转义
+# 提示词含 Windows 路径时请用单引号 'C:\dir\x' 或正斜杠，避免 "C:\new\x" 中 \n 变成换行
+
+[[image]]
+name   = "cat"
+prompt = """一只可爱的小猫咪，坐在阳光明媚的窗台上，背景是蓝天白云，柔和的自然光，毛发细节丰富，摄影风格"""
+output = "cat.png"
+size   = "1280x1280"
+
+[[image]]
+name   = "poster"
+prompt = '''
+竖版手工剪贴簿风格的科普海报。顶部是一条亮红色粗糙撕裂边缘的纸质横幅，用半透明和纸胶带斜着固定，横幅上用粗黑体手工剪报风写着主标题「GLM-Image 文生图示例」。
+背景是拼贴的图片碎片、电路图纹理、水彩晕染和浅蓝色卡纸，边缘有手绘箭头与星星点缀。
+底部是一整条深蓝色撕裂纸带，用和纸胶带固定，通栏写着「txt2image 批量生图工具」。
+'''
+output = "posters/glm-poster.png"
+size   = "1056x1568"
+
+[[image]]
+name   = "portrait"
+prompt_file = "prompts/portrait.txt"
+output = "portrait.jpg"
+size   = "1728x960"

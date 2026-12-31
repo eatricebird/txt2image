@@ -1,0 +1,37 @@
+# txt2image 全局配置
+# 所有相对路径均基于本文件所在目录解析
+
+# 密钥文件（API Key 存放处，不要提交到 git）
+key_file = "api_key.txt"
+
+# 输入文件：包含多条提示词的 TOML 文件
+prompts_file = "prompts.toml"
+
+# 默认输出目录（prompts.toml 里的相对 output 路径基于它解析）
+output_dir = "output"
+
+# 模型：glm-image | cogview-4-250304 | cogview-4 | cogview-3-flash
+model = "cogview-3-flash"
+
+# 默认输出分辨率（宽x高）。glm-image 要求宽高均为 32 的整数倍，像素总数 ≤ 2^22
+# 推荐值：1280x1280 / 1568x1056 / 1056x1568 / 1472x1088 / 1088x1472 / 1728x960 / 960x1728
+size = "1280x1280"
+
+# 生成质量：glm-image 仅支持 hd
+quality = "hd"
+
+# 是否给生成的图片添加水印
+watermark_enabled = false
+
+# 输出文件已存在时是否覆盖（false = 跳过该条，不调用接口、不花钱）
+overwrite = false
+
+# 单次生图请求超时（秒）。glm-image hd 质量约 20 秒/张
+timeout_seconds = 180
+
+# 限流/服务端错误时 SDK 自动重试次数
+retries = 3
+
+# 代理（可选），例如 "http://127.0.0.1:7890"。
+# httpx 不读取 Windows 系统代理，公司网络需要代理时在此填写
+# proxy = "http://127.0.0.1:7890"
