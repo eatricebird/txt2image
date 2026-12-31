@@ -502,7 +502,7 @@ def load_api_key(path: Path) -> str:
                                          for mk in PLACEHOLDER_MARKERS):
         raise ConfigError(
             f"{path} 仍是占位内容或格式不正确，请填入真实的智谱 API Key"
-            "（获取地址：https://bigmodel.cn/usercenter/proj-mgmt/apikeys）")
+            "（申请地址：https://bigmodel.cn/apikey/platform）")
     if "." not in key:
         LOG.warning("密钥格式看起来不像智谱 API Key（通常形如 id.secret），仍将继续")
     return key
