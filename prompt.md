@@ -2,7 +2,7 @@
 我要创建一个python程序，它实现调用GLM-image模型文生图并把图片下载到本地。
 这里是GLM-image API使用方法
 ```
-https://docs.bigmodel.cn/api-reference/%E6%A8%A1%E5%9E%8B-api/%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90
+https://docs.bigmodel.cn/cn/guide/models/image-generation/glm-image
 ```
 
 ## 要求
